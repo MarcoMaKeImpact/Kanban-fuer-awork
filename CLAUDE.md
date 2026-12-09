@@ -14,16 +14,13 @@ Ein-Datei-Tool (`src/index.html`, Vanilla JS, kein Build), das awork-Aufgaben pr
 - Filter (OData-artig): `assignees/any(a: a/id eq guid'…')`, `taskStatus/type ne 'done'`, `closedOn gt datetime'YYYY-MM-DDT00:00:00'`.
 - Status-IDs sind pro Projekt: GET /projects/{id}/taskstatuses (Typen todo, progress, review, stuck, done). Neuer Status: POST /projects/{id}/taskstatuses {name,type,order}.
 - Statuswechsel: POST /tasks/changestatuses, Body `[{taskId,statusId,order:null}]`.
-- Zuweisung: POST /tasks/{id}/setassignees (ersetzt alle).
 - Fallback, falls /tasks 401 liefert: /projects + /projects/{id}/projecttasks.
-- Gespeicherte Ansichten (POST /me/filters/tasks/fromquery) speichern nur Filter, kein Layout/Sortierung/Spalten.
 
 ## Offene Punkte
 - Mit weiteren Workspaces und Personen testen (Feldnamen für Checkliste, assignees, commentCount, trackedDuration; CORS in verschiedenen Browsern).
 - Empfohlene Key-Bereiche (Arbeit = Lesen und bearbeiten, Nutzer = Lesen) mit einem bereichsbeschränkten Key verifizieren.
 - Fehlender Status "Blockiert" in einem Projekt: Tool sollte das erkennen und anbieten, ihn anzulegen.
 - Tests mit simulierter API, kleine Struktur (JS/CSS aus der HTML-Datei lösen).
-- Release als "Beta, inoffiziell, kein Support" kennzeichnen.
 
 ## Prüfen
 - `./scripts/check.sh` (JS-Syntax, Python-Proxy, Footer-Hinweis); läuft auch in GitHub Actions (`.github/workflows/checks.yml`).
@@ -31,6 +28,5 @@ Ein-Datei-Tool (`src/index.html`, Vanilla JS, kein Build), das awork-Aufgaben pr
 
 ## Regeln
 - Keine echten Tokens, Workspace-URLs oder Personennamen im Repo.
-- Kommunikation und README auf Deutsch, Code-Kommentare knapp.
-- Community-Beitrag (awork Community, Kategorie "Hilfe, Tipps und Use-Cases"): ohne Werbung, "inoffiziell", kein Eindruck einer Verbindung zu awork.
+- Oberfläche und Dokumentation auf Deutsch, Code-Kommentare knapp.
 - Marke: "awork" nur beschreibend verwenden ("für awork"), nie als Produktname des Tools, kein awork-Logo, keine awork-Grafiken, keine Farben/Typografie von awork. Footer-Hinweis in `src/index.html` (inoffiziell, keine Haftung) nicht entfernen.
