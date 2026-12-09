@@ -23,7 +23,7 @@ Ein-Datei-Tool (`src/index.html`, Vanilla JS, kein Build), das awork-Aufgaben pr
 - Empfohlene Key-Bereiche (Arbeit = Lesen und bearbeiten, Nutzer = Lesen) mit einem bereichsbeschränkten Key verifizieren.
 - Fehlender Status "Blockiert" in einem Projekt: Tool sollte das erkennen und anbieten, ihn anzulegen.
 - Tests mit simulierter API, kleine Struktur (JS/CSS aus der HTML-Datei lösen).
-- Lizenzinhaber in LICENSE ggf. ersetzen, Release als "Beta, inoffiziell, kein Support" kennzeichnen.
+- Release als "Beta, inoffiziell, kein Support" kennzeichnen.
 
 ## Prüfen
 - `./scripts/check.sh` (JS-Syntax, Python-Proxy, Footer-Hinweis); läuft auch in GitHub Actions (`.github/workflows/checks.yml`).
