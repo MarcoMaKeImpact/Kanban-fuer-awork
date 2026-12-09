@@ -50,7 +50,7 @@ Gut zu wissen:
 
 - Reicht dir eine **reine Ansicht**, setze **Arbeit** auf **Lesen**. Das Board zeigt dann alles an, Verschieben per Drag & Drop schlägt aber fehl, und die Karte springt zurück.
 - „Lesen und bearbeiten“ erlaubt laut awork grundsätzlich auch **Löschen**. Das Board selbst löscht nichts, es ändert nur den Status von Aufgaben. Der Key könnte es aber, deshalb gut aufbewahren.
-- Die Empfehlung oben ist bisher nur wenig gegen echte Workspaces getestet. Meldet das Board `401` oder `403`, prüfe zuerst die Bereiche. **Vollzugriff** nur als letzten Ausweg wählen: Ein solcher Key hat Admin-Rechte im ganzen Workspace.
+- Das Board ist im Live-Einsatz, die Bereichs-Empfehlung oben wurde aber aus den genutzten API-Aufrufen abgeleitet und noch nicht mit einem bereichsbeschränkten Key durchgetestet. Meldet das Board `401` oder `403`, prüfe zuerst die Bereiche. **Vollzugriff** nur als letzten Ausweg wählen: Ein solcher Key hat Admin-Rechte im ganzen Workspace.
 - Die Rechte eines bestehenden Keys lassen sich nicht nachträglich ändern. Lege dann einen neuen Key an, trage ihn im Board ein (Button **Token**) und lösche den alten.
 
 ## Key wieder entfernen

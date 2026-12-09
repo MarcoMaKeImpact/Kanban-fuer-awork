@@ -3,7 +3,7 @@
 Ein-Datei-Tool (`src/index.html`, Vanilla JS, kein Build), das awork-Aufgaben projektübergreifend als Kanban-Board zeigt. Läuft lokal im Browser, spricht direkt mit der awork-API (Bearer-Token). Optionaler Proxy: `tools/proxy.py` (CORS).
 
 ## Stand
-- Beta. Nur per `node --check` auf Syntax geprüft, nie gegen echte awork-Daten getestet.
+- Beta. Im Live-Einsatz mit echten awork-Daten, aber nur von einer Person in einem Workspace getestet.
 - Spalten: To do / In Bearbeitung / Blockiert / Fertig (awork-Statustypen todo, progress, stuck, done; review wird als progress angezeigt).
 - Features: Drag & Drop (POST /tasks/changestatuses), Filter Person/Projekt, Suche, Farben (heute orange, 5 Tage gelb, überfällig rot, erledigt gedämpft grün), Karte aufklappen, Detail-Popup, Dark Mode (auto/hell/dunkel), Auto-Refresh 3 min.
 - Einstellungen im localStorage: aw_token, aw_base, aw_user, aw_ws, aw_theme.
@@ -19,7 +19,8 @@ Ein-Datei-Tool (`src/index.html`, Vanilla JS, kein Build), das awork-Aufgaben pr
 - Gespeicherte Ansichten (POST /me/filters/tasks/fromquery) speichern nur Filter, kein Layout/Sortierung/Spalten.
 
 ## Offene Punkte
-- Gegen echten Workspace testen (CORS direkt zu api.awork.com? Feldnamen für Checkliste, assignees, commentCount, trackedDuration prüfen).
+- Mit weiteren Workspaces und Personen testen (Feldnamen für Checkliste, assignees, commentCount, trackedDuration; CORS in verschiedenen Browsern).
+- Empfohlene Key-Bereiche (Arbeit = Lesen und bearbeiten, Nutzer = Lesen) mit einem bereichsbeschränkten Key verifizieren.
 - Fehlender Status "Blockiert" in einem Projekt: Tool sollte das erkennen und anbieten, ihn anzulegen.
 - Tests mit simulierter API, kleine Struktur (JS/CSS aus der HTML-Datei lösen).
 - Lizenzinhaber in LICENSE ggf. ersetzen, Release als "Beta, inoffiziell, kein Support" kennzeichnen.

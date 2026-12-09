@@ -8,7 +8,7 @@ Datei öffnen, API-Key eintragen, fertig. Kein Server, kein Hosting, kein Build,
 ![Kein Build](https://img.shields.io/badge/Build-keiner-brightgreen.svg)
 [![Checks](https://github.com/MarcoMaKeImpact/Kanban-fuer-awork/actions/workflows/checks.yml/badge.svg)](https://github.com/MarcoMaKeImpact/Kanban-fuer-awork/actions/workflows/checks.yml)
 
-> **Inoffizielles Community-Projekt, Beta.** Nicht von awork entwickelt, geprüft oder unterstützt.
+> **Inoffizielles Community-Projekt, Beta** (im Alltag im Einsatz, bisher von einer Person getestet). Nicht von awork entwickelt, geprüft oder unterstützt.
 > Nutzung auf eigene Verantwortung, ohne Gewähr und ohne Support-Zusage.
 
 <picture>
@@ -121,7 +121,7 @@ Browser (src/index.html)  ──Bearer-Key──▶  api.awork.com/api/v1
 
 ## Grenzen
 
-- Beta, bisher in kleinem Rahmen getestet
+- Beta: im täglichen Live-Einsatz, bisher aber nur von einer Person und in einem Workspace getestet
 - Es werden nur offene und in den letzten 7 Tagen erledigte Aufgaben geladen
 - Keine neuen Aufgaben, Kommentare oder Zeiterfassung: dafür bleibt awork das Werkzeug
 - Der Status „Review“ erscheint in der Spalte „In Bearbeitung“
