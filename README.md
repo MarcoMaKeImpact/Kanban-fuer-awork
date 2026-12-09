@@ -25,6 +25,7 @@ Datei öffnen, API-Key eintragen, fertig. Kein Server, kein Hosting, kein Build,
 - [Warum?](#warum)
 - [Funktionen](#funktionen)
 - [Schnellstart](#schnellstart)
+- [API-Client anlegen (ausführlich)](docs/api-client-einrichten.md)
 - [Sicherheit – bitte lesen](#sicherheit--bitte-lesen)
 - [Häufige Probleme](#häufige-probleme)
 - [Der optionale Proxy](#der-optionale-proxy)
@@ -57,7 +58,7 @@ awork zeigt Aufgaben als Board je Projekt. Wer in mehreren Projekten gleichzeiti
 
 **Voraussetzungen**
 
-- Ein awork-Konto mit dem Recht, API-Clients anzulegen (in der Regel Admin)
+- Ein awork-Konto mit Adminrechten oder Zugriff auf die Workspace-Einstellungen (nötig, um einen API-Client anzulegen)
 - Ein aktueller Browser (Chrome, Edge, Firefox, Safari)
 - Jedes Projekt braucht Status der Typen *To do, In Bearbeitung, Blockiert* und *Fertig*. Fehlt „Blockiert“ in einem Projekt, lassen sich dessen Karten nicht in diese Spalte ziehen. Lege ihn dann in den Projekteinstellungen unter *Aufgabenstatus* an (Typ „Blockiert“).
 
@@ -67,8 +68,11 @@ awork zeigt Aufgaben als Board je Projekt. Wer in mehreren Projekten gleichzeiti
    ```bash
    git clone https://github.com/MarcoMaKeImpact/aworkKanban.git
    ```
-2. In awork unter **Einstellungen → Integrationen → API-Clients** einen Client anlegen. Der Name ist frei wählbar. Die Redirect-URL verlangt das Formular, für API-Keys spielt sie keine Rolle.
-3. Beim Client über **⋮ → API-Keys verwalten** einen Key erzeugen. Verwendet wird dieser Key, **nicht** das Client Secret.
+2. In awork einen **API-Client** anlegen und dort einen **API-Key** erzeugen:
+   **Einstellungen → Integrationen → API Clients → + API Client**, danach beim Client **⋮ → API-Keys verwalten → +**.
+   Empfohlene Rechte: *Arbeit* = Lesen und bearbeiten, *Nutzer* = Lesen.
+   👉 **Schritt für Schritt mit allen Details: [docs/api-client-einrichten.md](docs/api-client-einrichten.md)**
+3. Den Key kopieren (Schlüsselsymbol). Verwendet wird der API-Key, **nicht** das Client Secret.
 4. `src/index.html` per Doppelklick im Browser öffnen.
 5. Den Key einfügen. Die Workspace-Adresse (z. B. `https://deinname.awork.com`) ist optional: Sie wird meist automatisch erkannt und dient nur dem Button „In awork öffnen“.
 6. **Speichern und laden** klicken.
@@ -89,9 +93,10 @@ Sicherheitslücken bitte nicht öffentlich melden, siehe [SECURITY.md](SECURITY.
 | Meldung | Ursache und Lösung |
 |---|---|
 | `Netzwerk/CORS: Anfrage blockiert` | Der Browser lässt die direkte Anfrage nicht zu. Starte `python3 tools/proxy.py` und trage unter „Token“ als API-Adresse `http://localhost:8787/api/v1` ein. |
-| `401 … Bad token; invalid JSON` | Der eingefügte Wert ist kein gültiger Key (z. B. das Client Secret). Den Key unter „API-Keys verwalten“ neu erzeugen. |
-| `401` bei `/tasks` | Dem Key fehlen Rechte. Das Tool lädt dann projektweise nach. Hilft das nicht, einen Key mit vollem Zugriff erzeugen. |
-| Karte springt zurück | Im Projekt fehlt der Zielstatus (siehe Voraussetzungen). |
+| `401 … Bad token; invalid JSON` | Der eingefügte Wert ist kein gültiger Key, meist wurde das Client Secret eingefügt. Den Key unter „API-Keys verwalten“ erzeugen und über das Schlüsselsymbol kopieren. |
+| `401`/`403` bei `/tasks` oder `/users` | Dem Key fehlen Rechte. Prüfe die Bereiche *Arbeit* und *Nutzer* ([Anleitung](docs/api-client-einrichten.md#welche-zugriffsrechte-wählen)). Das Tool versucht bei `/tasks` außerdem, projektweise nachzuladen. |
+| Karte springt zurück, Meldung „Verschieben fehlgeschlagen“ | Meist darf der Key nur lesen: Bereich *Arbeit* braucht „Lesen und bearbeiten“. |
+| Karte springt zurück, Meldung „hat keinen Status …“ | Im Projekt fehlt der Zielstatus (siehe Voraussetzungen). |
 
 ## Der optionale Proxy
 

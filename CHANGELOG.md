@@ -4,6 +4,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ## Unveröffentlicht
 
+### Dokumentation
+- Schritt-für-Schritt-Anleitung zum Anlegen von API-Client und API-Key mit empfohlenen Zugriffsrechten (`docs/api-client-einrichten.md`)
+
 ## [0.1.0] – 2026-12-09 (Beta)
 
 Erste öffentliche Version.
