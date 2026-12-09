@@ -5,8 +5,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 ## Unveröffentlicht
 
 ### Neu (in Erprobung)
-- Aufgaben bearbeiten im Detail-Fenster: Name, Fälligkeit (Datumswähler), Priorität, Beschriftungen und Zuweisung
-- Beschriftungen werden direkt auf den Karten angezeigt und von der Suche gefunden
+- Detail-Fenster („Details bearbeiten“) öffnet direkt im Bearbeiten-Modus: Name, Fälligkeit (Datumswähler), Priorität, Beschriftungen und Zuweisung
+- Beschriftungen unten rechts auf den Karten, die Suche findet auch Beschriftungen
 
 ### Dokumentation
 - Schritt-für-Schritt-Anleitung zum Anlegen von API-Client und API-Key mit empfohlenen Zugriffsrechten (`docs/api-client-einrichten.md`)
