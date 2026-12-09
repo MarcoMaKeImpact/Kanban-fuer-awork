@@ -7,6 +7,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 ### Neu (in Erprobung)
 - Detail-Fenster („Details bearbeiten“) öffnet direkt im Bearbeiten-Modus: Name, Fälligkeit (Datumswähler), Priorität, Beschriftungen und Zuweisung
 - Beschriftungen unten rechts auf den Karten, die Suche findet auch Beschriftungen
+- Aufgaben mit Priorität haben einen Stern ★ vor dem Namen
 - Drag & Drop bei langen Listen: Zielspalte ergibt sich aus der waagerechten Position, egal wie weit unten. Die Spalte wird hervorgehoben, am Mauszeiger steht das Ziel (z. B. „→ Fertig“)
 
 ### Dokumentation

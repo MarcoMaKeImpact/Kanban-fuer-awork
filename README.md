@@ -50,6 +50,7 @@ awork zeigt Aufgaben als Board je Projekt. Wer in mehreren Projekten gleichzeiti
   | 🟠 Orange | heute fällig |
   | 🟡 Gelb | in den nächsten 5 Tagen fällig |
   | 🟢 Gedämpftes Grün | erledigt |
+- **Stern ★ bei Aufgaben mit Priorität**
 - **Beschriftungen unten rechts auf jeder Karte**, die Suche findet auch Beschriftungen
 - **Details und Bearbeiten in einem Schritt:** Klick klappt die Karte auf, „Details bearbeiten“ öffnet ein Fenster, in dem sich Name, Fälligkeit (Datumswähler), Priorität, Beschriftungen und Zuweisung direkt ändern lassen. Darunter stehen Beschreibung, Checkliste, Zeiten und Kommentaranzahl, „In awork öffnen“ springt zur Aufgabe
 - **Hell, Dunkel oder Auto** (folgt dem System)
