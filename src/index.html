@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanban für awork (inoffiziell) – projektübergreifend</title>
+<style>
+:root{--bg:#f4f5f7;--col:#e9ebef;--card:#fff;--ink:#1c2330;--mut:#667085;--line:#d9dde4;--acc:#4f46e5;--red:#c62828;--orange:#f08a1c;--yellow:#e6b800;--green:#3d9a55}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14171d;--col:#1d2129;--card:#262b35;--ink:#e8eaf0;--mut:#98a1b3;--line:#363c49;--acc:#8b87ff;--red:#ff7b72;--orange:#ff9d3a;--yellow:#f2cc3a;--green:#58b872}}
+:root[data-theme=dark]{--bg:#14171d;--col:#1d2129;--card:#262b35;--ink:#e8eaf0;--mut:#98a1b3;--line:#363c49;--acc:#8b87ff;--red:#ff7b72;--orange:#ff9d3a;--yellow:#f2cc3a;--green:#58b872}
+.card.today{border-left:5px solid var(--orange);background:color-mix(in srgb,var(--orange) 20%,var(--card))}
+.card.soon{border-left:5px solid var(--yellow);background:color-mix(in srgb,var(--yellow) 18%,var(--card))}
+.card.late{border-left:5px solid var(--red)}
+.card.fin{border-left:5px solid var(--green);background:color-mix(in srgb,var(--green) 12%,var(--card));opacity:.7}
+.card.fin .n{text-decoration:line-through;text-decoration-color:var(--mut)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0 8px 0 0}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+label{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px}
+#status{color:var(--mut);font-size:12px;margin-left:auto}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px}
+.chip{border-radius:999px;padding:3px 11px;font-size:12px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;padding:0 16px 24px;align-items:start;overflow-x:auto}
+.col{background:var(--col);border-radius:12px;padding:10px;min-height:180px;min-width:0}
+.col.over{outline:2px dashed var(--acc)}
+.col h2{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:2px 4px 10px;display:flex;justify-content:space-between;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;cursor:grab;display:block;color:inherit;text-decoration:none}
+.card.drag{opacity:.4}.card.busy{opacity:.5;pointer-events:none}
+.card .k{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.card .n{margin:3px 0 5px;overflow-wrap:anywhere}.card .p{font-size:11px;color:var(--mut)}
+.due{font-weight:600}.due.late{color:var(--red)}
+#setup{max-width:560px;margin:40px auto;padding:20px;background:var(--col);border-radius:12px;display:none}
+#setup input{width:100%;margin:4px 0 12px}
+#setup p{color:var(--mut);font-size:13px}
+footer{max-width:900px;margin:24px auto 16px;padding:0 16px;text-align:center;font-size:12px;line-height:1.5;color:var(--mut)}
+footer a{color:inherit}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;display:none;max-width:90vw}
+.empty{color:var(--mut);font-size:12px;padding:4px}
+.card.open{box-shadow:0 4px 16px rgba(0,0,0,.18);border-color:var(--acc)}
+.xt{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px}
+.xt .row{display:flex;gap:8px;margin-bottom:4px}.xt .l{color:var(--mut);min-width:84px;flex:none}.xt .v{min-width:0;overflow-wrap:anywhere}
+.xt .desc{white-space:pre-wrap;margin:6px 0 8px;color:var(--ink)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:0 4px 2px 0;font-size:11px}
+.btn{display:inline-block;font:inherit;font-size:12px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+[hidden]{display:none!important}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.dlg{background:var(--card);color:var(--ink);border-radius:14px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:20px}
+.dlg h2{font-size:18px;margin:4px 0 12px;overflow-wrap:anywhere}
+.dlg .top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:12px}
+.dlg .row{display:flex;gap:10px;margin-bottom:6px;font-size:13px}.dlg .l{color:var(--mut);min-width:110px;flex:none}.dlg .v{min-width:0;overflow-wrap:anywhere}
+.dlg .desc{white-space:pre-wrap;margin:10px 0;padding:10px;background:var(--col);border-radius:8px;font-size:13px}
+.dlg ul{margin:4px 0 10px;padding-left:20px;font-size:13px}
+.dlg .foot{display:flex;justify-content:flex-end;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="setup">
+  <h1>Verbindung zu awork</h1>
+  <p>Der Token bleibt nur in diesem Browser auf deinem Rechner (localStorage) und geht ausschließlich an die awork-API. Token erstellen: awork → Einstellungen → Integrationen → API-Clients (API-Key).</p>
+  <label for="tok" style="display:block">API-Token</label>
+  <input id="tok" type="password" autocomplete="off" placeholder="ey…">
+  <label for="ws" style="display:block">Workspace-Adresse (optional, für „In awork öffnen“, z. B. https://deinname.awork.com)</label>
+  <input id="ws" placeholder="https://…awork.com">
+  <label for="base" style="display:block">API-Adresse (nur ändern, wenn der Browser die Anfrage blockiert – siehe tools/proxy.py)</label>
+  <input id="base" value="https://api.awork.com/api/v1">
+  <button id="save" type="button">Speichern und laden</button>
+</div>
+
+<div id="app" style="display:none">
+<header>
+  <h1>Kanban</h1>
+  <label>Aufgaben von <select id="user"></select></label>
+  <input id="q" type="search" placeholder="Suchen …" size="16">
+  <button id="reload" type="button">Neu laden</button>
+  <button id="theme" type="button" title="Darstellung wechseln">Design: Auto</button>
+  <button id="cfg" type="button">Token</button>
+  <span id="status"></span>
+</header>
+<div id="chips"></div>
+<main id="board"></main>
+</div>
+<footer>Inoffizielles Community-Tool, nicht von awork und ohne Verbindung zu awork. Nutzung auf eigene Verantwortung. Keine Haftung für Änderungen an Daten in awork (z. B. verschobene Aufgaben) oder für Datenverlust. Ohne Gewähr, MIT-Lizenz.</footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status"></div>
+
+<script>
+const LS=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
+const SS=(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}};
+const $=s=>document.querySelector(s);
+const NAMES={todo:"To do",progress:"In Bearbeitung",stuck:"Blockiert",done:"Fertig"};
+const ORDER=["todo","progress","stuck","done"];
+function localISO(d){const z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())}
+function dueClass(t){
+  if(t.s==="done")return"fin";
+  if(!t.d)return"";
+  const today=localISO(new Date()),in5=localISO(new Date(Date.now()+5*864e5));
+  if(t.d<today)return"late";if(t.d===today)return"today";if(t.d<=in5)return"soon";return"";
+}
+// Design: Auto (System) / Hell / Dunkel – merkt sich die Wahl im Browser
+const THEMES=["auto","light","dark"],TLAB={auto:"Auto",light:"Hell",dark:"Dunkel"};
+function applyTheme(m){if(m==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",m);$("#theme").textContent="Design: "+TLAB[m]}
+let token=LS("aw_token")||"",base=LS("aw_base")||"https://api.awork.com/api/v1",wsUrl=LS("aw_ws")||"",meId=null;
+let users=[],tasks=[],stat={},projFilter=new Set(),dragId=null,busy=false;
+
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",4500)}
+async function api(method,path,body){
+  let r;
+  try{r=await fetch(base.replace(/\/$/,"")+path,{method,headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined})}
+  catch(e){throw new Error("Netzwerk/CORS: Anfrage blockiert. Starte tools/proxy.py und trage http://localhost:8787/api/v1 als API-Adresse ein.")}
+  if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(_){}throw new Error("awork "+r.status+" bei "+path.split("?")[0]+(m?": "+m:""))}
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+async function paged(path,params){
+  let all=[];
+  for(let page=1;page<=25;page++){
+    const q=new URLSearchParams({...params,page,pageSize:200});
+    const b=await api("GET",path+"?"+q);all=all.concat(b);if(b.length<200)break;
+  }
+  return all;
+}
+
+async function init(){
+  if(!token){$("#setup").style.display="block";$("#app").style.display="none";$("#tok").value="";$("#base").value=base;$("#ws").value=wsUrl;return}
+  $("#setup").style.display="none";$("#app").style.display="block";
+  try{
+    try{const me=await api("GET","/users/me");meId=me.id||null;if(me.workspace&&me.workspace.url){wsUrl=me.workspace.url.replace(/\/$/,"");SS("aw_ws",wsUrl)}}catch(e){}
+    users=(await paged("/users",{filterby:"isDeactivated eq false"})).filter(u=>!u.isExternal);
+    const sel=$("#user");sel.textContent="";
+    const add=(v,t)=>{const o=document.createElement("option");o.value=v;o.textContent=t;sel.appendChild(o)};
+    add("all","Alle");
+    users.sort((a,b)=>((a.firstName||"")+(a.lastName||"")).localeCompare((b.firstName||"")+(b.lastName||""))).forEach(u=>add(u.id,(u.firstName||"")+" "+(u.lastName||"")));
+    const saved=LS("aw_user");
+    const def=meId&&users.find(u=>u.id===meId);
+    sel.value=saved&&[...sel.options].some(o=>o.value===saved)?saved:(def?def.id:"all");
+    await load();
+  }catch(e){$("#status").textContent=e.message;toast(e.message)}
+}
+async function load(){
+  if(busy)return;busy=true;$("#status").textContent="Lade …";
+  try{
+    const u=$("#user").value;SS("aw_user",u);
+    const parts=[];
+    if(u!=="all")parts.push("assignees/any(a: a/id eq guid'"+u+"')");
+    const d7=localISO(new Date(Date.now()-7*864e5));
+    parts.push("(taskStatus/type ne 'done' or closedOn gt datetime'"+d7+"T00:00:00')");
+    const fb=parts.join(" and ");let raw;const pname={};
+    try{raw=await paged("/tasks",{filterby:fb})}
+    catch(e){
+      // Fallback: Aufgaben projektweise laden, falls /tasks für diesen Key nicht freigegeben ist
+      const prs=await paged("/projects",{filterby:"projectStatus/type ne 'closed'"});
+      raw=[];for(const p of prs){pname[p.id]=p.name;const part=await paged("/projects/"+p.id+"/projecttasks",{filterby:fb});part.forEach(t=>{if(!t.projectId)t.projectId=p.id});raw=raw.concat(part)}
+      $("#status").textContent="Hinweis: /tasks abgelehnt, lade projektweise …";
+    }
+    tasks=raw.map(t=>({id:t.id,k:t.taskIdentifier,n:t.name,p:t.projectId,pn:(t.project&&t.project.name)||pname[t.projectId]||"Privat",s:(()=>{const x=(t.taskStatus&&t.taskStatus.type)||"todo";return x==="review"?"progress":x})(),d:t.dueOn?t.dueOn.slice(0,10):null,as:(t.assignees||[]).map(a=>({id:a.id||a.userId,n:((a.firstName||"")+" "+(a.lastName||"")).trim()})),tg:(t.tags||[]).map(x=>x.name).filter(Boolean),ds:t.description||"",cl:[t.checklistItemsCount||0,t.checklistItemsDoneCount||0],pl:t.plannedDuration||0,tr:t.trackedDuration||0,cm:t.commentCount||0,cr:t.createdOn||null}));
+    const pids=[...new Set(tasks.map(t=>t.p).filter(Boolean))];
+    for(const p of pids){if(!stat[p]){const s=await api("GET","/projects/"+p+"/taskstatuses");stat[p]={};s.forEach(x=>{if(!stat[p][x.type])stat[p][x.type]=x.id})}}
+    $("#status").textContent=tasks.length+" Aufgaben · "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+    render();
+  }catch(e){$("#status").textContent=e.message;toast(e.message)}
+  finally{busy=false}
+}
+function visible(){const q=$("#q").value.trim().toLowerCase();return tasks.filter(t=>(!projFilter.size||projFilter.has(t.p||"-"))&&(!q||((t.n||"")+" "+(t.k||"")).toLowerCase().includes(q)))}
+function render(){
+  const chips=$("#chips");chips.textContent="";
+  const names={};tasks.forEach(t=>names[t.p||"-"]=t.pn);
+  Object.keys(names).sort((a,b)=>names[a].localeCompare(names[b])).forEach(id=>{
+    const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=names[id];b.setAttribute("aria-pressed",String(projFilter.has(id)));
+    b.onclick=()=>{projFilter.has(id)?projFilter.delete(id):projFilter.add(id);render()};chips.appendChild(b)});
+  const vis=visible();
+  const board=$("#board");board.textContent="";
+  ORDER.forEach(k=>{
+    // Fälliges zuerst: nach Datum aufsteigend, ohne Datum zuletzt
+    const list=vis.filter(t=>t.s===k).sort((a,b)=>(a.d||"9999").localeCompare(b.d||"9999"));
+    const col=document.createElement("section");col.className="col";
+    const h=document.createElement("h2");h.append(Object.assign(document.createElement("span"),{textContent:NAMES[k]}),Object.assign(document.createElement("span"),{textContent:list.length}));col.appendChild(h);
+    list.forEach(t=>col.appendChild(card(t)));
+    if(!list.length)col.appendChild(Object.assign(document.createElement("div"),{className:"empty",textContent:"–"}));
+    col.ondragover=e=>{e.preventDefault();col.classList.add("over")};
+    col.ondragleave=()=>col.classList.remove("over");
+    col.ondrop=e=>{e.preventDefault();col.classList.remove("over");if(dragId)move(dragId,k)};
+    board.appendChild(col)});
+}
+function card(t){
+  const d=document.createElement("div");d.className="card "+dueClass(t)+(openId===t.id?" open":"");d.draggable=true;
+  const k=document.createElement("div");k.className="k";k.appendChild(Object.assign(document.createElement("span"),{textContent:t.k||""}));
+  if(t.d){const s=document.createElement("span");s.className="due"+(dueClass(t)==="late"?" late":"");s.textContent=t.d.slice(8)+"."+t.d.slice(5,7)+".";k.appendChild(s)}
+  d.append(k,Object.assign(document.createElement("div"),{className:"n",textContent:t.n}),Object.assign(document.createElement("div"),{className:"p",textContent:t.pn}));
+  if(openId===t.id)d.appendChild(extra(t));
+  d.onclick=e=>{if(e.target.closest("button,a"))return;openId=openId===t.id?null:t.id;render()};
+  d.ondragstart=e=>{dragId=t.id;d.classList.add("drag");try{e.dataTransfer.setData("text/plain",t.id)}catch(_){}};
+  d.ondragend=()=>{d.classList.remove("drag");dragId=null};
+  return d;
+}
+// ---- Aufgaben-Details: 1. Klick = Karte klappt auf, "Alle Details" = Pop-up, dort Button für awork ----
+let openId=null;
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const uname=id=>{const u=users.find(x=>x.id===id);return u?((u.firstName||"")+" "+(u.lastName||"")).trim():null};
+const names=t=>(t.as||[]).map(a=>a.n||uname(a.id)||"Unbekannt");
+const fmtDate=d=>d?d.slice(8,10)+"."+d.slice(5,7)+"."+d.slice(0,4):"–";
+const fmtH=s=>s?(Math.round(s/360)/10).toString().replace(".",",")+" h":"–";
+function htmlToText(h){
+  if(!h)return"";
+  const doc=new DOMParser().parseFromString(String(h).replace(/<br\s*\/?>/gi,"\n").replace(/<\/(p|div|li|h[1-6])>/gi,"\n"),"text/html");
+  return(doc.body.textContent||"").replace(/\n{3,}/g,"\n\n").trim();
+}
+function row(box,label,val){const r=el("div","row");r.append(el("span","l",label));const v=el("span","v");if(val instanceof Node)v.appendChild(val);else v.textContent=val;r.append(v);box.appendChild(r)}
+function tagsNode(list){const s=el("span");if(!list.length){s.textContent="–";return s}list.forEach(x=>s.appendChild(el("span","tag",x)));return s}
+function extra(t){
+  const x=el("div","xt");
+  row(x,"Status",NAMES[t.s]||t.s);row(x,"Fällig",fmtDate(t.d));
+  const nm=names(t);row(x,"Zuweisung",nm.length?nm.join(", "):"nicht zugewiesen");
+  row(x,"Beschriftung",tagsNode(t.tg||[]));
+  const txt=htmlToText(t.ds);
+  if(txt)x.appendChild(el("div","desc",txt.length>360?txt.slice(0,360)+" …":txt));
+  const b=el("button","btn","Alle Details");b.type="button";b.onclick=e=>{e.stopPropagation();showModal(t)};x.appendChild(b);
+  return x;
+}
+function closeModal(){const m=$("#modal");m.hidden=true;m.textContent=""}
+async function showModal(t){
+  const m=$("#modal");m.textContent="";m.hidden=false;
+  const dlg=el("div","dlg");dlg.setAttribute("role","dialog");dlg.setAttribute("aria-modal","true");
+  const top=el("div","top");top.append(el("span","",(t.k||"")+" · "+t.pn));
+  const x=el("button","btn","✕");x.type="button";x.setAttribute("aria-label","Schließen");x.onclick=closeModal;top.append(x);
+  dlg.append(top,el("h2","",t.n));
+  const body=el("div");dlg.appendChild(body);
+  const fill=(tk,items)=>{
+    body.textContent="";
+    const nm=((tk.assignees||[]).map(a=>((a.firstName||"")+" "+(a.lastName||"")).trim()||uname(a.id||a.userId)||"Unbekannt"));
+    row(body,"Status",NAMES[t.s]||t.s);row(body,"Fällig",fmtDate(t.d));
+    row(body,"Zuweisung",(nm.length?nm:names(t)).join(", ")||"nicht zugewiesen");
+    row(body,"Beschriftung",tagsNode((tk.tags||[]).map(y=>y.name).filter(Boolean)));
+    row(body,"Geplant / erfasst",fmtH(tk.plannedDuration!=null?tk.plannedDuration:t.pl)+" / "+fmtH(tk.trackedDuration!=null?tk.trackedDuration:t.tr));
+    row(body,"Kommentare",String(tk.commentCount!=null?tk.commentCount:t.cm));
+    row(body,"Erstellt",fmtDate((tk.createdOn||t.cr||"").slice(0,10)));
+    const d=htmlToText(tk.description!=null?tk.description:t.ds);
+    body.appendChild(el("div","desc",d||"Keine Beschreibung."));
+    if(items&&items.length){body.appendChild(el("div","l","Checkliste"));const ul=el("ul");items.forEach(i=>ul.appendChild(el("li","",((i.isDone||i.done)?"☑ ":"☐ ")+(i.name||""))));body.appendChild(ul)}
+  };
+  fill({},null);
+  const foot=el("div","foot");
+  const a=el("a","btn primary","In awork öffnen");a.href=(wsUrl||"https://app.awork.com")+"/tasks/"+encodeURIComponent(t.k||t.id);a.target="_blank";a.rel="noopener";
+  foot.appendChild(a);dlg.appendChild(foot);m.appendChild(dlg);
+  // frische Details nachladen (Beschreibung, Zuweisung, Checkliste)
+  try{
+    const [full,items]=await Promise.all([api("GET","/tasks/"+t.id),api("GET","/tasks/"+t.id+"/checklistitems").catch(()=>[])]);
+    if(!m.hidden)fill(full||{},Array.isArray(items)?items:[]);
+  }catch(e){}
+}
+$("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden)closeModal()});
+async function move(id,to){
+  const t=tasks.find(x=>x.id===id);if(!t||t.s===to)return;
+  const sid=stat[t.p]&&stat[t.p][to];
+  if(!sid){toast("Das Projekt „"+t.pn+"“ hat keinen Status „"+NAMES[to]+"“.");return}
+  const old=t.s;t.s=to;render();
+  try{await api("POST","/tasks/changestatuses",[{taskId:id,statusId:sid,order:null}]);toast((t.k||"Aufgabe")+" → "+NAMES[to])}
+  catch(e){t.s=old;render();toast("Verschieben fehlgeschlagen: "+e.message)}
+}
+$("#save").onclick=()=>{token=$("#tok").value.replace(/^\s*bearer\s+/i,"").replace(/["'\s]/g,"");base=$("#base").value.trim()||base;wsUrl=$("#ws").value.trim().replace(/\/$/,"")||wsUrl;SS("aw_ws",wsUrl);SS("aw_token",token);SS("aw_base",base);init()};
+$("#cfg").onclick=()=>{$("#setup").style.display="block";$("#app").style.display="none";$("#tok").value=token;$("#base").value=base;$("#ws").value=wsUrl};
+$("#reload").onclick=load;$("#user").onchange=()=>{projFilter.clear();load()};$("#q").oninput=render;
+let theme=LS("aw_theme");if(!THEMES.includes(theme))theme="auto";applyTheme(theme);
+$("#theme").onclick=()=>{theme=THEMES[(THEMES.indexOf(theme)+1)%THEMES.length];SS("aw_theme",theme);applyTheme(theme)};
+setInterval(()=>{if(token&&!dragId&&!document.hidden)load()},180000);
+init();
+</script>
+</body>
+</html>
