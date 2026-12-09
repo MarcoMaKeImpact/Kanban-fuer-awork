@@ -25,7 +25,7 @@ Ein-Datei-Tool (`src/index.html`, Vanilla JS, kein Build), das awork-Aufgaben pr
 
 ## Prüfen
 - `./scripts/check.sh` (JS-Syntax, Python-Proxy, Footer-Hinweis); läuft auch in GitHub Actions (`.github/workflows/checks.yml`).
-- Screenshots in `docs/` nur mit erfundenen Demo-Daten.
+- Screenshots in `docs/` (board-hell.png, board-dunkel.png, bearbeiten.png) nur mit erfundenen Demo-Daten; bei Änderungen neue Dateinamen wählen, sonst zeigt GitHub alte Bilder aus dem Cache.
 
 ## Regeln
 - Keine echten Tokens, Workspace-URLs oder Personennamen im Repo.

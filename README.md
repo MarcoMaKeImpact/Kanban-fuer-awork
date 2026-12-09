@@ -12,17 +12,11 @@ Datei öffnen, API-Key eintragen, fertig. Kein Server, kein Hosting, kein Build,
 > Nutzung auf eigene Verantwortung, ohne Gewähr und ohne Support-Zusage.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
-  <img alt="Kanban-Board mit den Spalten To do, In Bearbeitung, Blockiert und Fertig (Demo-Daten)" src="docs/screenshot-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/board-dunkel.png">
+  <img alt="Kanban-Board mit den Spalten To do, In Bearbeitung, Blockiert und Fertig (Demo-Daten)" src="docs/board-hell.png">
 </picture>
 
 <sub>Screenshots mit erfundenen Demo-Daten.</sub>
-
-<details>
-<summary><b>Aufgabe direkt im Board bearbeiten</b> (Screenshot)</summary>
-<br>
-<img alt="Detail-Fenster mit Feldern für Name, Fälligkeit, Priorität, Beschriftungen und Zuweisung (Demo-Daten)" src="docs/screenshot-bearbeiten.png" width="560">
-</details>
 
 ---
 
@@ -47,7 +41,7 @@ awork zeigt Aufgaben als Board je Projekt. Wer in mehreren Projekten gleichzeiti
 ## Funktionen
 
 - **Alle Projekte auf einem Board** in vier Spalten: *To do, In Bearbeitung, Blockiert, Fertig*
-- **Drag & Drop** ändert den Status direkt in awork
+- **Drag & Drop** ändert den Status direkt in awork. Auch bei langen Listen: Die Zielspalte richtet sich nur nach der Richtung, am Mauszeiger steht das Ziel (z. B. „→ Fertig“)
 - **Filter** nach Person und Projekt, dazu eine Textsuche (Name oder Aufgaben-Nummer)
 - **Farben nach Fälligkeit**
   | Farbe | Bedeutung |
@@ -61,6 +55,10 @@ awork zeigt Aufgaben als Board je Projekt. Wer in mehreren Projekten gleichzeiti
 - **Details und Bearbeiten in einem Schritt:** Klick klappt die Karte auf, „Details bearbeiten“ öffnet ein Fenster, in dem sich Name, Fälligkeit (Datumswähler), Priorität, Beschriftungen und Zuweisung direkt ändern lassen. Darunter stehen Beschreibung, Checkliste, Zeiten und Kommentaranzahl, „In awork öffnen“ springt zur Aufgabe
 - **Hell, Dunkel oder Auto** (folgt dem System)
 - **Aktualisiert sich alle 3 Minuten** von selbst (nur wenn der Tab sichtbar ist)
+
+**Aufgabe direkt im Board bearbeiten:**
+
+<img alt="Detail-Fenster mit Feldern für Name, Fälligkeit, Priorität, Beschriftungen und Zuweisung (Demo-Daten)" src="docs/bearbeiten.png" width="560">
 
 ## Schnellstart
 
