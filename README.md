@@ -16,7 +16,13 @@ Datei öffnen, API-Key eintragen, fertig. Kein Server, kein Hosting, kein Build,
   <img alt="Kanban-Board mit den Spalten To do, In Bearbeitung, Blockiert und Fertig (Demo-Daten)" src="docs/screenshot-light.png">
 </picture>
 
-<sub>Screenshot mit erfundenen Demo-Daten.</sub>
+<sub>Screenshots mit erfundenen Demo-Daten.</sub>
+
+<details>
+<summary><b>Aufgabe direkt im Board bearbeiten</b> (Screenshot)</summary>
+<br>
+<img alt="Detail-Fenster mit Feldern für Name, Fälligkeit, Priorität, Beschriftungen und Zuweisung (Demo-Daten)" src="docs/screenshot-bearbeiten.png" width="560">
+</details>
 
 ---
 

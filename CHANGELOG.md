@@ -4,14 +4,16 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ## Unveröffentlicht
 
-### Neu (in Erprobung)
+## [0.2.0] – 2026-12-09 (Beta)
+
+### Neu
 - Detail-Fenster („Details bearbeiten“) öffnet direkt im Bearbeiten-Modus: Name, Fälligkeit (Datumswähler), Priorität, Beschriftungen und Zuweisung
 - Beschriftungen unten rechts auf den Karten, die Suche findet auch Beschriftungen
 - Aufgaben mit Priorität haben einen Stern ★ vor dem Namen
 - Drag & Drop bei langen Listen: Zielspalte ergibt sich aus der waagerechten Position, egal wie weit unten. Die Spalte wird hervorgehoben, am Mauszeiger steht das Ziel (z. B. „→ Fertig“)
 
-### Dokumentation
-- Schritt-für-Schritt-Anleitung zum Anlegen von API-Client und API-Key mit empfohlenen Zugriffsrechten (`docs/api-client-einrichten.md`)
+### Hinweis
+- Zum Bearbeiten braucht der API-Key im Bereich *Arbeit* „Lesen und bearbeiten“. Mit reinen Leserechten zeigt das Board weiterhin alles an, Speichern schlägt dann fehl.
 
 ## [0.1.0] – 2026-12-09 (Beta)
 
@@ -26,6 +28,7 @@ Erste öffentliche Version.
 - Design Hell / Dunkel / Auto
 - Automatische Aktualisierung alle 3 Minuten
 - Optionaler lokaler CORS-Proxy (`tools/proxy.py`)
+- Schritt-für-Schritt-Anleitung zum Anlegen von API-Client und API-Key (`docs/api-client-einrichten.md`)
 
 ## Geplant
 
