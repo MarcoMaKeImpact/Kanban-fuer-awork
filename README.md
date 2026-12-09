@@ -6,7 +6,7 @@ Datei öffnen, API-Key eintragen, fertig. Kein Server, kein Hosting, kein Build,
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-blue.svg)](LICENSE)
 ![Status: Beta](https://img.shields.io/badge/Status-Beta-orange.svg)
 ![Kein Build](https://img.shields.io/badge/Build-keiner-brightgreen.svg)
-[![Checks](https://github.com/MarcoMaKeImpact/aworkKanban/actions/workflows/checks.yml/badge.svg)](https://github.com/MarcoMaKeImpact/aworkKanban/actions/workflows/checks.yml)
+[![Checks](https://github.com/MarcoMaKeImpact/Kanban-fuer-awork/actions/workflows/checks.yml/badge.svg)](https://github.com/MarcoMaKeImpact/Kanban-fuer-awork/actions/workflows/checks.yml)
 
 > **Inoffizielles Community-Projekt, Beta.** Nicht von awork entwickelt, geprüft oder unterstützt.
 > Nutzung auf eigene Verantwortung, ohne Gewähr und ohne Support-Zusage.
@@ -66,7 +66,7 @@ awork zeigt Aufgaben als Board je Projekt. Wer in mehreren Projekten gleichzeiti
 
 1. Dieses Repository herunterladen: grüner Button **Code → Download ZIP** oder
    ```bash
-   git clone https://github.com/MarcoMaKeImpact/aworkKanban.git
+   git clone https://github.com/MarcoMaKeImpact/Kanban-fuer-awork.git
    ```
 2. In awork einen **API-Client** anlegen und dort einen **API-Key** erzeugen:
    **Einstellungen → Integrationen → API Clients → + API Client**, danach beim Client **⋮ → API-Keys verwalten → +**.
