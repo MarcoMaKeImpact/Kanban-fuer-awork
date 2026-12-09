@@ -24,9 +24,10 @@ label{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:12px}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px}
 .chip{border-radius:999px;padding:3px 11px;font-size:12px}
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-#board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;padding:0 16px 24px;align-items:start;overflow-x:auto}
+#board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;padding:0 16px 24px;align-items:stretch;overflow-x:auto}
 .col{background:var(--col);border-radius:12px;padding:10px;min-height:180px;min-width:0}
-.col.over{outline:2px dashed var(--acc)}
+.col.over{outline:2px dashed var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--col))}
+#drophint{position:fixed;z-index:20;pointer-events:none;background:var(--acc);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .col h2{font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:2px 4px 10px;display:flex;justify-content:space-between;color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:8px;cursor:grab;display:block;color:inherit;text-decoration:none}
 .card.drag{opacity:.4}.card.busy{opacity:.5;pointer-events:none}
@@ -101,6 +102,7 @@ footer a{color:inherit}
 <footer>Inoffizielles Community-Tool, nicht von awork und ohne Verbindung zu awork. Nutzung auf eigene Verantwortung. Keine Haftung für Änderungen an Daten in awork (z. B. verschobene Aufgaben) oder für Datenverlust. Ohne Gewähr, MIT-Lizenz.</footer>
 <div id="modal" hidden></div>
 <div id="toast" role="status"></div>
+<div id="drophint" hidden></div>
 
 <script>
 const LS=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
@@ -190,13 +192,10 @@ function render(){
   ORDER.forEach(k=>{
     // Fälliges zuerst: nach Datum aufsteigend, ohne Datum zuletzt
     const list=vis.filter(t=>t.s===k).sort((a,b)=>(a.d||"9999").localeCompare(b.d||"9999"));
-    const col=document.createElement("section");col.className="col";
+    const col=document.createElement("section");col.className="col";col.dataset.k=k;
     const h=document.createElement("h2");h.append(Object.assign(document.createElement("span"),{textContent:NAMES[k]}),Object.assign(document.createElement("span"),{textContent:list.length}));col.appendChild(h);
     list.forEach(t=>col.appendChild(card(t)));
     if(!list.length)col.appendChild(Object.assign(document.createElement("div"),{className:"empty",textContent:"–"}));
-    col.ondragover=e=>{e.preventDefault();col.classList.add("over")};
-    col.ondragleave=()=>col.classList.remove("over");
-    col.ondrop=e=>{e.preventDefault();col.classList.remove("over");if(dragId)move(dragId,k)};
     board.appendChild(col)});
 }
 function card(t){
@@ -208,7 +207,7 @@ function card(t){
   if(openId===t.id)d.appendChild(extra(t));
   d.onclick=e=>{if(e.target.closest("button,a"))return;openId=openId===t.id?null:t.id;render()};
   d.ondragstart=e=>{dragId=t.id;d.classList.add("drag");try{e.dataTransfer.setData("text/plain",t.id)}catch(_){}};
-  d.ondragend=()=>{d.classList.remove("drag");dragId=null};
+  d.ondragend=()=>{d.classList.remove("drag");dragId=null;markOver(null)};
   return d;
 }
 // ---- Aufgaben-Details: 1. Klick = Karte klappt auf, "Details bearbeiten" = Pop-up im Bearbeiten-Modus ----
@@ -337,6 +336,17 @@ async function editForm(t,full,body,infoBox,link){
 }
 $("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))closeModal()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#modal").hidden)closeModal()});
+// Ziehen: Ziel ist die Spalte unter der waagerechten Mausposition, egal wie weit unten
+function colAt(x){let best=null,bd=Infinity;document.querySelectorAll("#board .col").forEach(c=>{const r=c.getBoundingClientRect(),d=x<r.left?r.left-x:x>r.right?x-r.right:0;if(d<bd){bd=d;best=c}});return best}
+let overCol=null;
+function markOver(c,e){
+  if(overCol!==c){if(overCol)overCol.classList.remove("over");overCol=c;if(c)c.classList.add("over")}
+  const h=$("#drophint");if(!c||!e){h.hidden=true;return}
+  const t=tasks.find(x=>x.id===dragId);h.textContent=(t&&t.s===c.dataset.k?"bleibt in ":"→ ")+NAMES[c.dataset.k];
+  h.style.left=(e.clientX+14)+"px";h.style.top=(e.clientY+14)+"px";h.hidden=false;
+}
+document.addEventListener("dragover",e=>{if(!dragId)return;e.preventDefault();markOver(colAt(e.clientX),e)});
+document.addEventListener("drop",e=>{if(!dragId)return;e.preventDefault();const c=colAt(e.clientX),id=dragId;markOver(null);if(c)move(id,c.dataset.k)});
 async function move(id,to){
   const t=tasks.find(x=>x.id===id);if(!t||t.s===to)return;
   const sid=stat[t.p]&&stat[t.p][to];
