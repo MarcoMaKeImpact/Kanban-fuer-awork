@@ -50,6 +50,8 @@ awork zeigt Aufgaben als Board je Projekt. Wer in mehreren Projekten gleichzeiti
   | 🟠 Orange | heute fällig |
   | 🟡 Gelb | in den nächsten 5 Tagen fällig |
   | 🟢 Gedämpftes Grün | erledigt |
+- **Beschriftungen auf jeder Karte**, die Suche findet auch Beschriftungen
+- **Aufgaben bearbeiten** im Detail-Fenster: Name, Fälligkeit per Datumswähler, Priorität, Beschriftungen, Zuweisung
 - **Details ohne Umweg:** Klick klappt die Karte auf, „Alle Details“ öffnet ein Fenster mit Beschreibung, Checkliste, Zeiten und Kommentaranzahl, „In awork öffnen“ springt zur Aufgabe
 - **Hell, Dunkel oder Auto** (folgt dem System)
 - **Aktualisiert sich alle 3 Minuten** von selbst (nur wenn der Tab sichtbar ist)
@@ -123,7 +125,7 @@ Browser (src/index.html)  ──Bearer-Key──▶  api.awork.com/api/v1
 
 - Beta: im täglichen Live-Einsatz, bisher aber nur von einer Person und in einem Workspace getestet
 - Es werden nur offene und in den letzten 7 Tagen erledigte Aufgaben geladen
-- Keine neuen Aufgaben, Kommentare oder Zeiterfassung: dafür bleibt awork das Werkzeug
+- Keine neuen Aufgaben, Kommentare, Beschreibungen oder Zeiterfassung: dafür bleibt awork das Werkzeug
 - Der Status „Review“ erscheint in der Spalte „In Bearbeitung“
 - awork kann seine API ändern und das Tool damit brechen
 
